@@ -19,6 +19,7 @@ const setUpAndStartServer = () => {
     app.listen(PORT, () => {
         console.log(`Server started on ${PORT}`);
         jobs();
+        console.log("Helo programmer");
         // sendBasicEmail(
         //     'support@admin.com',
         //     'abc@email.com',
