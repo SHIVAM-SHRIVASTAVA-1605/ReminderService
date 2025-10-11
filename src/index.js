@@ -4,12 +4,12 @@ const bodyParser = require('body-parser');
 const jobs = require('./utils/job');
 
 const TicketController = require('./controllers/ticket-controller');
+const EmailService = require('./services/email-services');
 
 const {PORT} = require('./config/serverConfig');
 
-const { createChannel } = require('./utils/messageQueue');
-
-// const {sendBasicEmail} = require('./services/email-services');
+const { subscribeMessage, createChannel } = require('./utils/messageQueue');
+const { REMINDER_BINDING_KEY } = require('./config/serverConfig');
 
 const setUpAndStartServer = async () => {
     const app = express();
@@ -18,17 +18,12 @@ const setUpAndStartServer = async () => {
 
     app.post('/api/v1/tickets', TicketController.create);
 
-    // const channel = await createChannel();
+    const channel = await createChannel();
+    subscribeMessage(channel, EmailService.subscribeEvent, REMINDER_BINDING_KEY);
 
     app.listen(PORT, () => {
         console.log(`Server started on ${PORT}`);
         // jobs();
-        // sendBasicEmail(
-        //     'support@admin.com',
-        //     'abc@email.com',
-        //     'This is a testing email',
-        //     'Hey, how are you, I hope you like the support'
-        // );
         
     });
 }
