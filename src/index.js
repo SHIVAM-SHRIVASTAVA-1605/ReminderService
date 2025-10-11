@@ -7,19 +7,22 @@ const TicketController = require('./controllers/ticket-controller');
 
 const {PORT} = require('./config/serverConfig');
 
+const { createChannel } = require('./utils/messageQueue');
+
 // const {sendBasicEmail} = require('./services/email-services');
 
-const setUpAndStartServer = () => {
+const setUpAndStartServer = async () => {
     const app = express();
     app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({extended: true}));
 
     app.post('/api/v1/tickets', TicketController.create);
 
+    // const channel = await createChannel();
+
     app.listen(PORT, () => {
         console.log(`Server started on ${PORT}`);
-        jobs();
-        console.log("Helo programmer");
+        // jobs();
         // sendBasicEmail(
         //     'support@admin.com',
         //     'abc@email.com',
